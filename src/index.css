@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+/* Theme Options
+   Option 1 (active default): Royal Lavender
+   Option 2: Deep Indigo Luxury
+   Option 3: Soft Plum Minimal
+   Option 4: Rich Grape Classic
+*/
+:root,
+[data-theme="option-4"] {
+  --brand-bg: #f6f3fa;
+  --brand-ink: #241734;
+  --brand-accent: #56308a;
+}
+
+[data-theme="option-1"] {
+  --brand-bg: #f7f5fb;
+  --brand-ink: #221a32;
+  --brand-accent: #5e3292;
+}
+
+[data-theme="option-2"] {
+  --brand-bg: #f4f2f9;
+  --brand-ink: #1b1530;
+  --brand-accent: #4b2a88;
+}
+
+[data-theme="option-3"] {
+  --brand-bg: #faf8fc;
+  --brand-ink: #2a2238;
+  --brand-accent: #6f4aa3;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-tech: "Space Grotesk", sans-serif;
+  
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-accent: var(--brand-accent);
+  --color-background: #ffffff;
+  --color-foreground: #221a32;
+  --color-card: #ffffff;
+  --color-card-foreground: #221a32;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #221a32;
+  --color-primary: var(--brand-accent);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f3edf9;
+  --color-secondary-foreground: #221a32;
+  --color-muted: #f3edf9;
+  --color-muted-foreground: #6e6680;
+  --color-accent: #f0e8fb;
+  --color-accent-foreground: #221a32;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #ddd5ea;
+  --color-input: #ddd5ea;
+  --color-ring: var(--brand-accent);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+.text-reveal {
+  @apply overflow-hidden;
+}
+
+.text-reveal span {
+  @apply inline-block;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.pill-button {
+  @apply px-6 py-3 rounded-full transition-all duration-300 flex items-center gap-2;
+}
+
+.venue-card-img {
+  @apply aspect-[4/5] object-cover rounded-2xl transition-transform duration-700;
+}
+
+.venue-card:hover .venue-card-img {
+  @apply scale-105;
+}
